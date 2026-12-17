@@ -22,7 +22,7 @@ Copy the skill folder into your skills directory.
 For all your projects:
 
 ```bash
-git clone https://github.com/<owner>/reproducible-bio.git
+git clone https://github.com/michelletytong/reproducible-bio.git
 cp -r reproducible-bio/reproducible-bio ~/.claude/skills/
 ```
 
