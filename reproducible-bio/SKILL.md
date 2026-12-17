@@ -62,7 +62,22 @@ Run this only when the user asks for the pre-publication check, an audit, a repr
 4. **Check every Part 1 rule** against the project and the Project files list (README, environment file, LICENSE, .gitignore, saved figure data).
 5. **Black boxes.** Confirm any unscriptable step is documented with its inputs and outputs saved.
 6. **Suggest a colleague** try to follow the README cold.
-7. **Archiving.** Deposit a final snapshot in a permanent repository that mints DOIs (for example Zenodo, which can link to GitHub), and cite the version. Many journals and repositories offer private reviewer access before release.
+7. **Archiving.** Deposit a final snapshot in a permanent repository, and cite the exact version. Many journals and repositories offer private reviewer access before release. Choose repositories by what the pipeline actually handles:
+   1. Inspect the project to list its data types: raw inputs, processed or intermediate files, final results, code, and any human-subject or otherwise restricted data. Ask the user if it is unclear. Note total size and file counts.
+   2. Recommend two or three suitable options per data type, with one line each on the trade-off (cost, curation, size limits, identifier type). Do not give a single default.
+   3. Always separate code from data and cite both: the code snapshot and the data deposit should reference each other.
+
+   | Data in the pipeline | Options that issue DOIs | Notes |
+   |---|---|---|
+   | Code and scripts (a GitHub project) | Zenodo (GitHub integration archives each release and mints a DOI); Figshare; Software Heritage (permanent archive with its own identifier) | Zenodo is the usual default for code. Each release gets its own version DOI plus a concept DOI that always resolves to the latest. |
+   | Small to moderate tabular, processed or results data, any biology field | Zenodo; Dryad; Figshare; Harvard Dataverse or another institutional Dataverse; OSF | Zenodo is free and unrestricted. Dryad is curated, which improves metadata quality, but may charge a publishing fee unless an institution or journal covers it. Check current limits and fees. |
+   | Large datasets (tens of GB and up) | Zenodo (higher quotas on request); Dryad; Figshare+ (larger tiers); Dataverse | Check size and file-count limits before choosing. Do not split one dataset into many records to get around a limit. |
+   | Raw sequencing reads and functional genomics (RNA-seq, ChIP-seq, etc.) | NCBI SRA with GEO, or ENA/DDBJ (the shared INSDC archives) | These issue accession numbers (for example PRJNA, GSE) rather than relying on DOIs, and journals commonly require them. Also deposit processed tables and the pipeline code in a DOI-issuing repository from the rows above. |
+   | Mass spectrometry proteomics | ProteomeXchange member repositories (PRIDE, MassIVE, jPOST, iProX, PeptideAtlas, Panorama Public) | Datasets get a PXD accession. Check whether the chosen member also issues a DOI. |
+   | Metabolomics, imaging, structures, and other fields with a community archive | The field's domain archive, if one exists, plus a general repository for code and derived data | Domain archives give better metadata and discoverability. Confirm whether each one issues a DOI or only an accession number. |
+   | Human-subject, clinical or otherwise restricted data | Controlled-access archives (for example dbGaP, EGA) or an institutional repository with access review | Do not place restricted data in an open repository. Archive only the code and the de-identified or synthetic outputs openly, and document how to request access. |
+
+   Repository limits, fees and policies change, so confirm the current terms on the repository's own site (or search for them, if a search tool is available) before recommending, and say what was checked. If the user's institution or funder prescribes a repository, that takes priority over this table.
 
 Report as a short checklist: what passes, what fails, and the concrete fix for each failure, ordered by impact on reproducibility. State plainly anything that could not be checked (for example, no fresh environment available).
 
