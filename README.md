@@ -8,7 +8,7 @@ A Claude skill that applies reproducibility standards while you write biology an
 
 - **Working standards (always on while developing):** scripted steps, a clean directory layout, config blocks, no hard-coded paths or secrets, explicit library options, recorded random seeds, saved figure data, defensive checks, git, recorded environments, and README/LICENSE/.gitignore scaffolding.
 - **Exploratory mode:** say the work is exploratory and the rules relax to a light touch. The skill offers once to tighten up code that is headed into a figure, report, or manuscript.
-- **Pre-publication audit (only when asked):** clean-room rebuild and run, sweep for credentials and absolute paths, a check against every working standard, and archiving advice (repository options chosen by data type, such as Zenodo, Dryad, or SRA/GEO).
+- **Pre-publication audit (only when asked):** clean-room rebuild and run, fresh-install tests on Linux, macOS and Windows, generated scripts that inventory a user's computer against the requirements and install whatever is missing (with README instructions), sweep for credentials and absolute paths, a check against every working standard, and archiving advice (repository options chosen by data type, such as Zenodo, Dryad, or SRA/GEO).
 - **Deviation flags:** if you ask for something that conflicts with a standard, it flags it once and then follows your decision.
 
 The full instructions are in [`reproducible-bio/SKILL.md`](reproducible-bio/SKILL.md).

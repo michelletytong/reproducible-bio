@@ -39,6 +39,7 @@ Follow these quietly as we write, restructure, or review analysis code. Build th
 - **README** covering: what the project does, which script to run first, expected inputs and where to put them, what to install, key parameters, expected outputs, rough runtime.
 - **Dependency/environment file** (see above).
 - **LICENSE** file naming the copyright holder (MIT or Apache-2.0 are common defaults; suggest the user check institutional requirements).
+- Requirements check and install scripts, documented in the README (see Part 3, step 3), once the project is headed for sharing.
 - Pipeline/config files and a list of command-line calls.
 - A `.gitignore` excluding derivative files (`.pyc`, `__pycache__`, installed packages, caches).
 
@@ -57,12 +58,23 @@ Early exploration is messy by nature. When the user says the work is exploratory
 Run this only when the user asks for the pre-publication check, an audit, a reproducibility review, or says the code is ready to share. Do not run it unprompted during development.
 
 1. **Clean-room test.** Rebuild the environment from the recorded dependency file in a fresh location or container and run the pipeline from start to finish. Note whatever breaks or requires undocumented steps.
-2. **Sweep for leftovers:** credentials, API keys, absolute or machine-specific paths, and personal or sensitive data.
-3. **Rerun inherited code** (from collaborators or earlier versions) to confirm it still behaves as expected.
-4. **Check every Part 1 rule** against the project and the Project files list (README, environment file, LICENSE, .gitignore, saved figure data).
-5. **Black boxes.** Confirm any unscriptable step is documented with its inputs and outputs saved.
-6. **Suggest a colleague** try to follow the README cold.
-7. **Archiving.** Deposit a final snapshot in a permanent repository, and cite the exact version. Many journals and repositories offer private reviewer access before release. Choose repositories by what the pipeline actually handles:
+2. **Fresh-install test on Linux, macOS and Windows.** Starting from a machine with nothing of the project installed, follow the README exactly (or run the install script from step 3) and run the pipeline end to end on each OS.
+   - Prefer real, disposable environments. A CI matrix (for example GitHub Actions with `ubuntu-latest`, `macos-latest` and `windows-latest`) is the simplest way to get all three. Otherwise use clean VMs or fresh user accounts.
+   - Containers only test Linux. Do not claim macOS or Windows were tested from a Linux container.
+   - Record per OS: OS and version, architecture (x86-64 vs ARM), every step that was not in the README, the first error, and the runtime.
+   - If an OS is unavailable, say so in the report and mark it "not tested". Do not infer it from the others.
+   - Tools can differ across platforms (GNU vs BSD `sed`, path separators, line endings, shell). Note any step that is not portable and either fix it or document that the OS is unsupported.
+3. **Requirements check and install scripts.** Write two scripts that a user can run on their own machine:
+   - **Inventory script** (`check_requirements.sh` for macOS/Linux, `check_requirements.ps1` for Windows). Use shell and PowerShell because they run before anything is installed. The script is read-only and changes nothing. It reports OS, version and architecture; RAM, free disk and CPU or GPU if the pipeline needs them; and each required tool, language, package and reference file, with the found version against the required version. It prints a clear pass/fail/missing table and exits non-zero if anything is missing.
+   - **Install script** (`install.sh` / `install.ps1`), generated from the same requirements list so the two cannot drift. It installs only what the inventory finds missing, using the platform's usual tool (Homebrew or apt/dnf, winget or Chocolatey, then conda/pip/renv from the pinned environment file). It pins exact versions, is safe to re-run, and supports `--dry-run`. It lists what it will install and asks before doing so. It never uses `sudo` or admin rights silently, never pipes downloads straight into a shell, and gives manual steps for anything it cannot automate (licensed software, GUI-only installers).
+   - Run both scripts in the step 2 fresh environments. The inventory should fail before install and pass after. Fix any script that does not do this.
+   - Add a "Check your computer and install requirements" section to the project README with the commands for each OS (run the check, run the install with a preview option, re-run the check) and a line stating which OS versions were tested and which were not.
+4. **Sweep for leftovers:** credentials, API keys, absolute or machine-specific paths, and personal or sensitive data.
+5. **Rerun inherited code** (from collaborators or earlier versions) to confirm it still behaves as expected.
+6. **Check every Part 1 rule** against the project and the Project files list (README, environment file, LICENSE, .gitignore, saved figure data), and confirm the README documents both scripts.
+7. **Black boxes.** Confirm any unscriptable step is documented with its inputs and outputs saved.
+8. **Suggest a colleague** try to follow the README cold.
+9. **Archiving.** Deposit a final snapshot in a permanent repository, and cite the exact version. Many journals and repositories offer private reviewer access before release. Choose repositories by what the pipeline actually handles:
    1. Inspect the project to list its data types: raw inputs, processed or intermediate files, final results, code, and any human-subject or otherwise restricted data. Ask the user if it is unclear. Note total size and file counts.
    2. Recommend two or three suitable options per data type, with one line each on the trade-off (cost, curation, size limits, identifier type). Do not give a single default.
    3. Always separate code from data and cite both: the code snapshot and the data deposit should reference each other.
