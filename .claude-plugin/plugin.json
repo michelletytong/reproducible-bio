@@ -1,0 +1,8 @@
+{
+  "name": "reproducible-bio",
+  "description": "Apply reproducibility standards (Abdill et al. 2024, PLOS Biology) while writing analysis code, and run a pre-publication audit on request.",
+  "author": { "name": "Michelle T Tong" },
+  "homepage": "https://github.com/michelletytong/reproducible-bio",
+  "repository": "https://github.com/michelletytong/reproducible-bio",
+  "license": "MIT"
+}

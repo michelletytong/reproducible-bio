@@ -1,0 +1,12 @@
+{
+  "name": "reproducible-bio",
+  "description": "Claude skill for reproducible biology analysis code.",
+  "owner": { "name": "Michelle T Tong" },
+  "plugins": [
+    {
+      "name": "reproducible-bio",
+      "source": "./",
+      "description": "Apply reproducibility standards (Abdill et al. 2024, PLOS Biology) while writing analysis code, and run a pre-publication audit on request."
+    }
+  ]
+}
